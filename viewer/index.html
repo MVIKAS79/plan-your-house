@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plan Your House — AI Architectural 2D & 3D Studio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%232563EB'/><text x='3' y='12' font-size='10' fill='white' font-family='sans-serif'>H</text></svg>" />
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-muted: #F1F5F9;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --accent: #2563EB;
+    --accent-hover: #1D4ED8;
+    --accent-soft: #EFF6FF;
+    --success: #16A34A;
+    --success-soft: #DCFCE7;
+    --warning: #D97706;
+    --warning-soft: #FEF3C7;
+    --error: #DC2626;
+    --error-soft: #FEE2E2;
+    --radius: 12px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top App Bar */
+  .topbar {
+    height: 58px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #1E40AF, #2563EB);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .brand small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .health-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .health-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+  .health-pill.ok .health-dot { background: var(--success); }
+  .health-pill.warn .health-dot { background: var(--warning); }
+  .health-pill.err .health-dot { background: var(--error); }
+
+  .hdr-link {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .hdr-link:hover { background: var(--surface-muted); border-color: #CBD5E1; }
+
+  /* Workspace Split Grid */
+  .workspace {
+    display: grid;
+    grid-template-columns: 396px minmax(0, 1fr);
+    height: calc(100vh - 58px);
+    min-height: 600px;
+  }
+
+  /* Left Control Sidebar */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 18px 18px 22px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sec-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sec-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  label.field-lbl {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 5px;
+  }
+  textarea, input[type="number"], input[type="text"], select {
+    width: 100%;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    padding: 8px 11px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--surface);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  textarea:focus, input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  }
+  textarea#promptInput {
+    min-height: 98px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sample-chip {
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .14s;
+  }
+  .sample-chip:hover {
+    background: var(--accent-soft);
+    border-color: #BFDBFE;
+    color: var(--accent);
+  }
+
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .form-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.9fr;
+    gap: 8px;
+  }
+
+  details.adv-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    background: #F8FAFC;
+  }
+  details.adv-box summary {
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    user-select: none;
+  }
+  details.adv-box[open] summary { margin-bottom: 10px; }
+
+  .chk-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .chk-row input { width: 15px; height: 15px; accent-color: var(--accent); }
+
+  .precedence-note {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface-muted);
+    padding: 7px 10px;
+    border-radius: 8px;
+    line-height: 1.4;
+  }
+
+  .btn {
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: all .15s;
+  }
+  .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-dark {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-dark:hover:not(:disabled) { background: #1E293B; }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: #CBD5E1;
+  }
+  .btn-secondary:hover:not(:disabled) { background: var(--surface-muted); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+  .action-stack { display: flex; flex-direction: column; gap: 8px; }
+  .action-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .alert-box {
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.45;
+    display: none;
+  }
+  .alert-box.show { display: block; }
+  .alert-box.info { background: var(--accent-soft); color: #1E40AF; border: 1px solid #BFDBFE; }
+  .alert-box.warn { background: var(--warning-soft); color: #92400E; border: 1px solid #FDE68A; }
+  .alert-box.error { background: var(--error-soft); color: #991B1B; border: 1px solid #FECACA; }
+  .alert-box.ok { background: var(--success-soft); color: #166534; border: 1px solid #BBF7D0; }
+  .alert-box ul { margin: 5px 0 0 16px; padding: 0; }
+
+  .progress-bar-wrap {
+    margin-top: 6px;
+    height: 5px;
+    border-radius: 99px;
+    background: #DBEAFE;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width .35s ease;
+  }
+
+  /* Right Preview Workspace */
+  .main-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .pane-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tab-bar {
+    display: inline-flex;
+    background: var(--surface-muted);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    gap: 4px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .gen-badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface-muted);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .gen-badge.ready { color: #166534; background: var(--success-soft); border-color: #BBF7D0; }
+
+  .tab-panel {
+    flex: 1;
+    display: none;
+    flex-direction: column;
+    min-height: 0;
+    position: relative;
+  }
+  .tab-panel.active { display: flex; }
+
+  /* Empty Workspace Placeholder */
+  .empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 36px;
+    color: var(--muted);
+  }
+  .empty-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .empty-state h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .empty-state p {
+    margin: 0;
+    max-width: 420px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* 2D Preview Canvas */
+  .toolbar-2d {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tool-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .zoom-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    padding: 4px 8px;
+    background: var(--surface-muted);
+    border-radius: 6px;
+    min-width: 48px;
+    text-align: center;
+  }
+
+  .viewport-2d {
+    flex: 1;
+    min-height: 280px;
+    position: relative;
+    overflow: hidden;
+    background: #F1F5F9;
+    background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    user-select: none;
+  }
+  .viewport-2d:active { cursor: grabbing; }
+  .viewport-2d img {
+    max-width: none;
+    transform-origin: center center;
+    border-radius: 6px;
+    box-shadow: var(--shadow-md);
+    background: #fff;
+    pointer-events: none;
+  }
+
+  .summary-strip {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px;
+    max-height: 190px;
+    overflow-y: auto;
+    display: none;
+  }
+  .summary-strip.show { display: block; }
+  .metrics-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  .metric-kv strong { color: var(--ink); }
+  .metric-kv span { color: var(--muted); }
+  .room-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .room-pill {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    color: #334155;
+  }
+  .meta-notes {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* 3D House View Stage & HUD (aligned with Three.js tour-starter-kit style) */
+  .stage-3d {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #EBF0F5;
+    display: flex;
+    min-height: 360px;
+  }
+  .stage-3d canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+  .hud-top-3d {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    pointer-events: none;
+    z-index: 8;
+  }
+  .hud-bar-left, .hud-bar-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    pointer-events: auto;
+  }
+  .seg-3d {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    box-shadow: var(--shadow-sm);
+  }
+  .seg-3d button {
+    border: none;
+    background: transparent;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+  }
+  .seg-3d button.on {
+    background: var(--accent);
+    color: #fff;
+  }
+  .pill-3d {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  .pill-3d:hover { background: #fff; }
+  .pill-3d.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* Walk Inside HUD */
+  .walk-hud { display: none; }
+  .walk-hud.show { display: block; }
+
+  #chip {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-size: 11px;
+    box-shadow: var(--shadow-sm);
+    text-align: right;
+  }
+  #chip .label { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  #chip .val { font-weight: 700; color: var(--ink); }
+  #dots { display: flex; gap: 3px; justify-content: flex-end; margin-top: 3px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: #CBD5E1; }
+  .dot.on { background: var(--accent); }
+
+  #mapBox {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: var(--shadow-md);
+    z-index: 8;
+    pointer-events: none;
+  }
+  #mapCanvas { display: block; width: 175px; height: auto; border-radius: 6px; }
+
+  #toast {
+    position: absolute;
+    left: 50%;
+    top: 22%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: rgba(15, 23, 42, 0.88);
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 12px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9;
+  }
+  #toast .in { font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: #93C5FD; font-weight: 700; }
+  #toast .name { font-size: 15px; font-weight: 700; margin-top: 2px; }
+
+  #joys {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1.5px solid rgba(15, 23, 42, 0.16);
+    backdrop-filter: blur(6px);
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    z-index: 8;
+  }
+  #joyKnob {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.4);
+  }
+  #walkHint {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.76);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    pointer-events: none;
+    z-index: 7;
+  }
+  #ripple {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border-radius: 50%;
+    border: 2.5px solid var(--accent);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 7;
+  }
+
+  /* Import Existing 2D Floorplan Modal (Preserves plan2d.js workflow) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 20px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border-radius: 14px;
+    width: min(720px, 100%);
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 980px) {
+    .workspace {
+      grid-template-columns: 1fr;
+      height: auto;
+    }
+    .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+    .main-pane { min-height: 75vh; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">PH</div>
+    <div>
+      <h1>Plan Your House Studio</h1>
+      <small>AI Natural Language to 2D Architectural Plan &amp; Interactive 3D House</small>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div id="pillNlp" class="health-pill" title="NLP Extraction Status">
+      <span class="health-dot"></span>
+      <span id="pillNlpTxt">NLP: Checking...</span>
+    </div>
+    <div id="pill2d" class="health-pill" title="2D Architectural Engine">
+      <span class="health-dot"></span>
+      <span>2D CAD Engine</span>
+    </div>
+    <div id="pill3d" class="health-pill" title="Three.js Interactive 3D Engine">
+      <span class="health-dot"></span>
+      <span>3D WebGL Engine</span>
+    </div>
+    <button id="btnOpenImport" class="hdr-link" type="button">Import 2D Image</button>
+    <a class="hdr-link" href="sample-tour.html" target="_blank" rel="noopener">Sample House Tour</a>
+  </div>
+</header>
+
+<div class="workspace">
+  <!-- LEFT SIDEBAR: NATURAL LANGUAGE INPUT & HOUSE CONFIGURATION -->
+  <aside class="sidebar">
+    <div>
+      <h2 class="sec-title">Describe Your Dream House</h2>
+      <p class="sec-sub">Enter plain English requirements for rooms, plot size, entrance direction, or custom room sizes.</p>
+    </div>
+
+    <div>
+      <label class="field-lbl" for="promptInput">House Description Prompt</label>
+      <textarea id="promptInput" placeholder="e.g. Design a 2BHK house on a 30x40 feet plot with two bedrooms, two bathrooms, a spacious living room, kitchen, dining area and balcony."></textarea>
+    </div>
+
+    <div style="border:1px solid var(--border); border-radius:10px; padding:10px 12px; background:#F8FAFC;">
+      <div class="form-grid-2" style="margin-bottom:6px;">
+        <div>
+          <label class="field-lbl" for="aiProviderSelect">AI Model Provider</label>
+          <select id="aiProviderSelect">
+            <option value="auto">Auto (Best Available)</option>
+            <option value="local">Local Rule Engine</option>
+            <option value="openai">ChatGPT (OpenAI)</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="ollama">Ollama (Local LLM)</option>
+          </select>
+        </div>
+        <div id="aiModelWrap" style="display:none;">
+          <label class="field-lbl" for="aiModelSelect">Model</label>
+          <input id="aiModelSelect" list="aiModelSuggestions" type="text" placeholder="e.g. gpt-4o-mini" />
+          <datalist id="aiModelSuggestions"></datalist>
+        </div>
+      </div>
+      <div id="aiApiKeyWrap" style="display:none; margin-top:6px;">
+        <label class="field-lbl" for="aiApiKeyInput">Session API Key <span style="font-weight:400; color:var(--muted);">(optional if configured in .env)</span></label>
+        <input id="aiApiKeyInput" type="password" autocomplete="off" placeholder="Paste key for this session (never saved to disk)" />
+      </div>
+      <div id="aiOllamaWrap" style="display:none; margin-top:6px;">
+        <label class="field-lbl" for="ollamaUrlInput">Ollama URL</label>
+        <div style="display:flex; gap:6px;">
+          <input id="ollamaUrlInput" type="text" value="http://localhost:11434" />
+          <button id="btnRefreshOllama" class="btn btn-secondary btn-sm" type="button">Detect</button>
+        </div>
+      </div>
+      <div id="aiProviderHint" style="font-size:11px; color:var(--muted); margin-top:4px; line-height:1.35;">
+        Built-in Local Rule Engine is active with zero external API keys required.
+      </div>
+    </div>
+
+    <div>
+      <label class="field-lbl">Quick Example Prompts</label>
+      <div class="chip-row" id="sampleChips">
+        <button class="sample-chip" type="button" data-prompt="Generate a 1BHK house with one bedroom, one bathroom, a living room and a kitchen.">1BHK Compact</button>
+        <button class="sample-chip" type="button" data-prompt="Design a 2BHK house on a 30x40 feet plot with two bedrooms, two bathrooms, a spacious living room, kitchen, dining area and balcony.">2BHK 30×40</button>
+        <button class="sample-chip" type="button" data-prompt="Create a 3BHK house on a 40x60 feet plot with three bedrooms, two bathrooms, a kitchen, dining room, living room, utility area and an east-facing entrance.">3BHK East-Facing</button>
+        <button class="sample-chip" type="button" data-prompt="Design a 3BHK house on a 40x60 feet plot with a 15x18 feet living room, a 12x14 feet master bedroom, two 10x12 feet bedrooms, a 10x12 feet kitchen and two bathrooms.">Custom Dimensions</button>
+        <button class="sample-chip" type="button" data-prompt="Generate a 2BHK house with the kitchen in the southeast, master bedroom in the southwest, living room near the entrance and a balcony facing north.">Directional Placement</button>
+        <button class="sample-chip" type="button" data-prompt="Create a 4BHK house with four bedrooms, three bathrooms, a dining room, a spacious living room, kitchen, storage room, utility area and car parking.">4BHK + Parking</button>
+        <button class="sample-chip" type="button" data-prompt="Design a 2BHK house with a modern interior, white walls, wooden flooring, a blue sofa and a spacious living room.">Blue Sofa / Wood</button>
+      </div>
+    </div>
+
+    <div class="form-grid-2">
+      <div>
+        <label class="field-lbl" for="houseTypeSelect">House Type</label>
+        <select id="houseTypeSelect">
+          <option value="auto">Auto (from prompt)</option>
+          <option value="1BHK">1BHK</option>
+          <option value="2BHK">2BHK</option>
+          <option value="3BHK">3BHK</option>
+          <option value="4BHK">4BHK</option>
+          <option value="custom">Custom</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-lbl" for="entranceSelect">Entrance Facing</label>
+        <select id="entranceSelect">
+          <option value="auto">Auto (from prompt)</option>
+          <option value="east">East</option>
+          <option value="north">North</option>
+          <option value="south">South</option>
+          <option value="west">West</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label class="field-lbl">Plot Dimensions (Optional — leave blank to infer from prompt)</label>
+      <div class="form-grid-3">
+        <input id="plotWidthInput" type="number" min="4" max="300" step="0.5" placeholder="Width" />
+        <input id="plotLengthInput" type="number" min="4" max="300" step="0.5" placeholder="Length" />
+        <select id="unitsSelect">
+          <option value="">Auto</option>
+          <option value="feet">Feet</option>
+          <option value="meters">Meters</option>
+        </select>
+      </div>
+    </div>
+
+    <details class="adv-box">
+      <summary>Advanced Drawing &amp; 3D Preferences</summary>
+      <label class="chk-row">
+        <input id="showFurnitureChk" type="checkbox" checked />
+        <span>Include Scaled Furniture &amp; Fixtures</span>
+      </label>
+      <div class="form-grid-2" style="margin-bottom:8px;">
+        <div>
+          <label class="field-lbl" for="style2dSelect">2D Plan Style</label>
+          <select id="style2dSelect">
+            <option value="architectural_bw">Architectural CAD (B&amp;W)</option>
+            <option value="architectural_warm">Warm Presentation</option>
+            <option value="color_coded">Color-Coded Zones</option>
+            <option value="blueprint">CAD Blueprint</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-lbl" for="wallColorSelect">3D Wall Finish</label>
+          <select id="wallColorSelect">
+            <option value="auto">Auto (from prompt)</option>
+            <option value="white">White Plaster</option>
+            <option value="cream">Warm Cream</option>
+            <option value="beige">Soft Beige</option>
+            <option value="grey">Light Grey</option>
+            <option value="blue">Soft Sky Blue</option>
+            <option value="sage">Sage Green</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div>
+          <label class="field-lbl" for="floorMatSelect">3D Floor Material</label>
+          <select id="floorMatSelect">
+            <option value="auto">Auto (from prompt)</option>
+            <option value="oak">Natural Oak</option>
+            <option value="walnut">Dark Walnut</option>
+            <option value="tile">Stone Tile</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-lbl" for="interiorStyleSelect">Interior Theme</label>
+          <select id="interiorStyleSelect">
+            <option value="auto">Auto (modern)</option>
+            <option value="modern">Modern</option>
+            <option value="minimalist">Minimalist</option>
+            <option value="contemporary">Contemporary</option>
+            <option value="traditional">Traditional</option>
+          </select>
+        </div>
+      </div>
+    </details>
+
+    <div class="precedence-note">
+      Explicit sidebar values (e.g. non-Auto house type, plot dimensions, or entrance direction) override ambiguous or conflicting prompt text and appear in the plan notes.
+    </div>
+
+    <div id="statusBox" class="alert-box" role="status">
+      <div id="statusMsg"></div>
+      <ul id="statusSuggestions" style="display:none;"></ul>
+      <div id="progressWrap" class="progress-bar-wrap" style="display:none;">
+        <div id="progressFill" class="progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <div class="action-stack">
+      <button id="btnGenerate2d" class="btn btn-primary" type="button">Generate 2D Floor Plan</button>
+      <div class="action-row-2">
+        <button id="btnRegenerate" class="btn btn-secondary" type="button" disabled>Regenerate</button>
+        <button id="btnClear" class="btn btn-secondary" type="button">Clear Workspace</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT PREVIEW WORKSPACE -->
+  <main class="main-pane">
+    <div class="pane-header">
+      <div class="tab-bar">
+        <button id="tabBtn2d" class="tab-btn active" type="button">2D Floor Plan</button>
+        <button id="tabBtn3d" class="tab-btn" type="button">3D House View</button>
+      </div>
+      <div id="genBadge" class="gen-badge">No active floor plan</div>
+    </div>
+
+    <!-- PANEL 1: 2D FLOOR PLAN -->
+    <section id="panel2d" class="tab-panel active">
+      <div id="emptyState2d" class="empty-state">
+        <div class="empty-icon">&#8962;</div>
+        <h2>2D Architectural Preview</h2>
+        <p>Describe your dream house and generate your floor plan.</p>
+      </div>
+
+      <div id="active2dWrap" style="display:none; flex:1; flex-direction:column; min-height:0;">
+        <div class="toolbar-2d">
+          <div class="tool-group">
+            <button id="btnZoomOut" class="btn btn-secondary btn-sm" type="button" title="Zoom Out">-</button>
+            <span id="zoomLabel" class="zoom-pill">Fit</span>
+            <button id="btnZoomIn" class="btn btn-secondary btn-sm" type="button" title="Zoom In">+</button>
+            <button id="btnZoomFit" class="btn btn-secondary btn-sm" type="button">Fit</button>
+            <button id="btnZoomReset" class="btn btn-secondary btn-sm" type="button">100%</button>
+            <button id="btnFullscreen2d" class="btn btn-secondary btn-sm" type="button">Fullscreen</button>
+          </div>
+          <div class="tool-group">
+            <button id="btnDownloadPng" class="btn btn-secondary btn-sm" type="button">Download PNG</button>
+            <button id="btnGenerate3d" class="btn btn-dark btn-sm" type="button">Generate 3D Model</button>
+          </div>
+        </div>
+
+        <div id="viewport2d" class="viewport-2d">
+          <img id="floorplanImg" alt="Generated 2D Architectural Floor Plan" />
+        </div>
+
+        <div id="summaryCard" class="summary-strip">
+          <div class="metrics-row" id="metricsRow"></div>
+          <div class="room-pills" id="roomPills"></div>
+          <div class="meta-notes" id="metaNotes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: INTERACTIVE 3D HOUSE VIEW (Three.js) -->
+    <section id="panel3d" class="tab-panel">
+      <div id="emptyState3d" class="empty-state">
+        <div class="empty-icon">&#9645;</div>
+        <h2>Interactive 3D House Visualization</h2>
+        <p>Generate a 2D floor plan first, then click <strong>Generate 3D Model</strong> to inspect the interactive dollhouse or walk inside every room.</p>
+      </div>
+
+      <div id="stage3d" class="stage-3d" style="display:none;">
+        <canvas id="canvas3d"></canvas>
+
+        <div class="hud-top-3d">
+          <div class="hud-bar-left">
+            <div class="seg-3d">
+              <button id="btnOrbit3d" class="on" type="button">3D Orbit</button>
+              <button id="btnWalk3d" type="button">Walk Inside</button>
+            </div>
+            <button id="btnCamIso" class="pill-3d" type="button">Isometric</button>
+            <button id="btnCamTop" class="pill-3d" type="button">Top View</button>
+            <button id="btnZoomIn3d" class="pill-3d" type="button">Zoom +</button>
+            <button id="btnZoomOut3d" class="pill-3d" type="button">Zoom -</button>
+            <button id="btnCeiling3d" class="pill-3d" type="button">Ceiling: Off</button>
+            <button id="btnFloor3d" class="pill-3d" type="button">Floor: OAK</button>
+            <button id="btnFullscreen3d" class="pill-3d" type="button">Fullscreen</button>
+            <button id="btnExportGlb" class="pill-3d" type="button">Export .glb</button>
+            <button id="btnExportJson3d" class="pill-3d" type="button">Export 3D JSON</button>
+          </div>
+
+          <div id="walkHudTop" class="hud-bar-right walk-hud">
+            <div id="chip">
+              <div class="label">Rooms Explored</div>
+              <div id="count" class="val">0/0</div>
+              <div id="dots"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="walkHudExtra" class="walk-hud">
+          <div id="toast">
+            <div class="in">YOU ARE IN</div>
+            <div class="name" id="toastName">LIVING ROOM</div>
+          </div>
+
+          <div id="mapBox">
+            <canvas id="mapCanvas" width="175" height="175"></canvas>
+          </div>
+
+          <div id="joys"><div id="joyKnob"></div></div>
+          <div id="walkHint">WASD / Arrows move • Drag to look • Click floor to walk</div>
+          <div id="ripple"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Secondary Modal: Optional Existing 2D Floorplan Image Trace (Preserved plan2d.js workflow) -->
+<div id="importModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="importModalTitle" style="margin:0; font-size:16px;">Import &amp; Convert Existing 2D Floor Plan Image</h3>
+      <button id="btnCloseImport" class="btn btn-secondary btn-sm" type="button">Close</button>
+    </div>
+    <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
+      Optional secondary tool: upload a clean black-and-white floor plan PNG/JPG to vectorize walls using Otsu thresholding and preview in 3D.
+    </p>
+    <div class="form-grid-3" style="margin-bottom:12px; align-items:end;">
+      <div>
+        <label class="field-lbl" for="importFileInput">Floor Plan Image</label>
+        <input id="importFileInput" type="file" accept="image/*" />
+      </div>
+      <div>
+        <label class="field-lbl" for="importWidthM">Real Width (meters)</label>
+        <input id="importWidthM" type="number" min="4" max="60" step="0.5" value="12" />
+      </div>
+      <div>
+        <label class="field-lbl" for="importWallH">Ceiling Height (m)</label>
+        <input id="importWallH" type="number" min="2" max="5" step="0.1" value="2.8" />
+      </div>
+    </div>
+    <canvas id="importPreviewCanvas" style="max-width:100%; max-height:320px; border:1px solid var(--border); border-radius:8px; display:none; margin-bottom:12px;"></canvas>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button id="btnTraceBuild3d" class="btn btn-primary btn-sm" type="button" disabled>Trace Walls &amp; View in 3D</button>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="./studio.js"></script>
+</body>
+</html>

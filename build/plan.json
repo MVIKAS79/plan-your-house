@@ -1,0 +1,1868 @@
+{
+ "name": "Plan 2140 — The Linden",
+ "units": "m",
+ "storeys": 1,
+ "wall_height": 2.8,
+ "conditioned_area_m2": 199.6,
+ "conditioned_area_sqft": 2148,
+ "footprint": [
+  15.0,
+  16.4
+ ],
+ "walls": [
+  {
+   "id": "S",
+   "start": [
+    0.1,
+    0.1
+   ],
+   "end": [
+    14.9,
+    0.1
+   ],
+   "thickness": 0.2,
+   "height": 2.8,
+   "kind": "exterior",
+   "ext_start": 0.1,
+   "ext_end": 0.1
+  },
+  {
+   "id": "E",
+   "start": [
+    14.9,
+    0.1
+   ],
+   "end": [
+    14.9,
+    16.3
+   ],
+   "thickness": 0.2,
+   "height": 2.8,
+   "kind": "exterior",
+   "ext_start": 0.1,
+   "ext_end": 0.1
+  },
+  {
+   "id": "W",
+   "start": [
+    0.1,
+    0.1
+   ],
+   "end": [
+    0.1,
+    16.3
+   ],
+   "thickness": 0.2,
+   "height": 2.8,
+   "kind": "exterior",
+   "ext_start": 0.1,
+   "ext_end": 0.1
+  },
+  {
+   "id": "N1",
+   "start": [
+    0.1,
+    16.3
+   ],
+   "end": [
+    6.4,
+    16.3
+   ],
+   "thickness": 0.2,
+   "height": 2.8,
+   "kind": "exterior",
+   "ext_start": 0.1,
+   "ext_end": 0.08
+  },
+  {
+   "id": "N2",
+   "start": [
+    8.8,
+    16.3
+   ],
+   "end": [
+    14.9,
+    16.3
+   ],
+   "thickness": 0.2,
+   "height": 2.8,
+   "kind": "exterior",
+   "ext_start": 0.08,
+   "ext_end": 0.1
+  },
+  {
+   "id": "EN",
+   "start": [
+    6.4,
+    15.2
+   ],
+   "end": [
+    8.8,
+    15.2
+   ],
+   "thickness": 0.2,
+   "height": 2.8,
+   "kind": "exterior",
+   "ext_start": 0.0,
+   "ext_end": 0.0
+  },
+  {
+   "id": "I1",
+   "start": [
+    5.0,
+    0.1
+   ],
+   "end": [
+    5.0,
+    8.0
+   ],
+   "thickness": 0.12,
+   "height": 2.8,
+   "kind": "interior",
+   "ext_start": 0.0,
+   "ext_end": 0.0
+  },
+  {
+   "id": "I2",
+   "start": [
+    0.1,
+    5.0
+   ],
+   "end": [
+    5.0,
+    5.0
+   ],
+   "thickness": 0.12,
+   "height": 2.8,
+   "kind": "interior",
+   "ext_start": 0.0,
+   "ext_end": 0.0
+  },
+  {
+   "id": "I3",
+   "start": [
+    2.9,
+    5.0
+   ],
+   "end": [
+    2.9,
+    8.0
+   ],
+   "thickness": 0.12,
+   "height": 2.8,
+   "kind": "interior",
+   "ext_start": 0.0,
+   "ext_end": 0.0
+  },
+  {
+   "id": "I4",
+   "start": [
+    0.1,
+    8.0
+   ],
+   "end": [
+    6.4,
+    8.0
+   ],
+   "thickness": 0.12,
+   "height": 2.8,
+   "kind": "interior",
+   "ext_start": 0.0,
+   "ext_end": 0.08
+  },
+  {
+   "id": "I5",
+   "start": [
+    3.4,
+    8.0
+   ],
+   "end": [
+    3.4,
+    9.6
+   ],
+   "thickness": 0.12,
+   "height": 2.8,
+   "kind": "interior",
+   "ext_start": 0.0,
+   "ext_end": 0.0
+  },
+  {
+   "id": "I6",
+   "start": [
+    0.1,
+    9.6
+   ],
+   "end": [
+    6.4,
+    9.6
+   ],
+   "thickness": 0.16,
+   "height": 2.8,
+   "kind": "interior",
+   "ext_start": 0.0,
+   "ext_end": 0.0
+  },
+  {
+   "id": "I7",
+   "start": [
+    6.4,
+    8.0
+   ],
+   "end": [
+    6.4,
+    16.3
+   ],
+   "thickness": 0.16,
+   "height": 2.8,
+   "kind": "interior",
+   "ext_start": 0.06,
+   "ext_end": 0.1
+  },
+  {
+   "id": "I8",
+   "start": [
+    8.8,
+    8.0
+   ],
+   "end": [
+    8.8,
+    16.3
+   ],
+   "thickness": 0.16,
+   "height": 2.8,
+   "kind": "interior",
+   "ext_start": 0.06,
+   "ext_end": 0.1
+  },
+  {
+   "id": "I9",
+   "start": [
+    8.8,
+    8.0
+   ],
+   "end": [
+    14.9,
+    8.0
+   ],
+   "thickness": 0.12,
+   "height": 2.8,
+   "kind": "interior",
+   "ext_start": 0.08,
+   "ext_end": 0.0
+  },
+  {
+   "id": "I10",
+   "start": [
+    10.8,
+    8.0
+   ],
+   "end": [
+    10.8,
+    12.6
+   ],
+   "thickness": 0.12,
+   "height": 2.8,
+   "kind": "interior",
+   "ext_start": 0.0,
+   "ext_end": 0.0
+  },
+  {
+   "id": "I11",
+   "start": [
+    8.8,
+    11.2
+   ],
+   "end": [
+    10.8,
+    11.2
+   ],
+   "thickness": 0.12,
+   "height": 2.8,
+   "kind": "interior",
+   "ext_start": 0.0,
+   "ext_end": 0.0
+  },
+  {
+   "id": "I12",
+   "start": [
+    8.8,
+    12.6
+   ],
+   "end": [
+    14.9,
+    12.6
+   ],
+   "thickness": 0.12,
+   "height": 2.8,
+   "kind": "interior",
+   "ext_start": 0.0,
+   "ext_end": 0.0
+  }
+ ],
+ "openings": [
+  {
+   "id": "slider",
+   "wall": "S",
+   "type": "slider",
+   "pos": [
+    10.0,
+    0.1
+   ],
+   "lo": 5.7,
+   "hi": 14.3,
+   "width": 8.6,
+   "sill": 0.0,
+   "head": 2.5,
+   "hinge": null,
+   "swing": 0,
+   "note": "4-panel multi-slide, shown open"
+  },
+  {
+   "id": "w_prim_s",
+   "wall": "S",
+   "type": "window",
+   "pos": [
+    2.5,
+    0.1
+   ],
+   "lo": 1.3,
+   "hi": 3.7,
+   "width": 2.4,
+   "sill": 0.6,
+   "head": 2.4,
+   "hinge": null,
+   "swing": 0,
+   "note": ""
+  },
+  {
+   "id": "w_prim_w",
+   "wall": "W",
+   "type": "window",
+   "pos": [
+    0.1,
+    2.5
+   ],
+   "lo": 1.6,
+   "hi": 3.4,
+   "width": 1.8,
+   "sill": 0.6,
+   "head": 2.4,
+   "hinge": null,
+   "swing": 0,
+   "note": ""
+  },
+  {
+   "id": "w_pbath",
+   "wall": "W",
+   "type": "window",
+   "pos": [
+    0.1,
+    6.5
+   ],
+   "lo": 6.0,
+   "hi": 7.0,
+   "width": 1.0,
+   "sill": 1.4,
+   "head": 2.2,
+   "hinge": null,
+   "swing": 0,
+   "note": ""
+  },
+  {
+   "id": "w_laundry",
+   "wall": "W",
+   "type": "window",
+   "pos": [
+    0.1,
+    8.8
+   ],
+   "lo": 8.45,
+   "hi": 9.15,
+   "width": 0.7,
+   "sill": 1.4,
+   "head": 2.2,
+   "hinge": null,
+   "swing": 0,
+   "note": ""
+  },
+  {
+   "id": "w_great_e",
+   "wall": "E",
+   "type": "window",
+   "pos": [
+    14.9,
+    2.9
+   ],
+   "lo": 1.5,
+   "hi": 4.3,
+   "width": 2.8,
+   "sill": 0.45,
+   "head": 2.4,
+   "hinge": null,
+   "swing": 0,
+   "note": ""
+  },
+  {
+   "id": "w_bed3",
+   "wall": "E",
+   "type": "window",
+   "pos": [
+    14.9,
+    10.3
+   ],
+   "lo": 9.3,
+   "hi": 11.3,
+   "width": 2.0,
+   "sill": 0.6,
+   "head": 2.4,
+   "hinge": null,
+   "swing": 0,
+   "note": ""
+  },
+  {
+   "id": "w_bed2_e",
+   "wall": "E",
+   "type": "window",
+   "pos": [
+    14.9,
+    14.5
+   ],
+   "lo": 13.7,
+   "hi": 15.3,
+   "width": 1.6,
+   "sill": 0.6,
+   "head": 2.4,
+   "hinge": null,
+   "swing": 0,
+   "note": ""
+  },
+  {
+   "id": "w_bed2_n",
+   "wall": "N2",
+   "type": "window",
+   "pos": [
+    12.0,
+    16.3
+   ],
+   "lo": 10.6,
+   "hi": 13.4,
+   "width": 2.8,
+   "sill": 0.6,
+   "head": 2.4,
+   "hinge": null,
+   "swing": 0,
+   "note": ""
+  },
+  {
+   "id": "garage_door",
+   "wall": "N1",
+   "type": "garage_door",
+   "pos": [
+    3.3000000000000003,
+    16.3
+   ],
+   "lo": 0.9,
+   "hi": 5.7,
+   "width": 4.8,
+   "sill": 0.0,
+   "head": 2.25,
+   "hinge": null,
+   "swing": 0,
+   "note": ""
+  },
+  {
+   "id": "entry_door",
+   "wall": "EN",
+   "type": "door",
+   "pos": [
+    7.85,
+    15.2
+   ],
+   "lo": 7.3,
+   "hi": 8.4,
+   "width": 1.1,
+   "sill": 0.0,
+   "head": 2.4,
+   "hinge": "hi",
+   "swing": -1,
+   "note": "front door"
+  },
+  {
+   "id": "sidelight",
+   "wall": "EN",
+   "type": "window",
+   "pos": [
+    6.88,
+    15.2
+   ],
+   "lo": 6.68,
+   "hi": 7.08,
+   "width": 0.4,
+   "sill": 0.0,
+   "head": 2.4,
+   "hinge": null,
+   "swing": 0,
+   "note": ""
+  },
+  {
+   "id": "d_primary",
+   "wall": "I1",
+   "type": "door",
+   "pos": [
+    5.0,
+    4.05
+   ],
+   "lo": 3.6,
+   "hi": 4.5,
+   "width": 0.9,
+   "sill": 0.0,
+   "head": 2.1,
+   "hinge": "hi",
+   "swing": -1,
+   "note": ""
+  },
+  {
+   "id": "d_pbath",
+   "wall": "I2",
+   "type": "door",
+   "pos": [
+    1.4,
+    5.0
+   ],
+   "lo": 1.0,
+   "hi": 1.8,
+   "width": 0.8,
+   "sill": 0.0,
+   "head": 2.1,
+   "hinge": "lo",
+   "swing": 1,
+   "note": ""
+  },
+  {
+   "id": "d_wic",
+   "wall": "I2",
+   "type": "door",
+   "pos": [
+    3.9,
+    5.0
+   ],
+   "lo": 3.5,
+   "hi": 4.3,
+   "width": 0.8,
+   "sill": 0.0,
+   "head": 2.1,
+   "hinge": "hi",
+   "swing": 1,
+   "note": ""
+  },
+  {
+   "id": "d_laundry",
+   "wall": "I5",
+   "type": "door",
+   "pos": [
+    3.4,
+    8.8
+   ],
+   "lo": 8.4,
+   "hi": 9.2,
+   "width": 0.8,
+   "sill": 0.0,
+   "head": 2.1,
+   "hinge": "lo",
+   "swing": -1,
+   "note": ""
+  },
+  {
+   "id": "d_garage",
+   "wall": "I6",
+   "type": "door",
+   "pos": [
+    5.05,
+    9.6
+   ],
+   "lo": 4.6,
+   "hi": 5.5,
+   "width": 0.9,
+   "sill": 0.0,
+   "head": 2.1,
+   "hinge": "hi",
+   "swing": 1,
+   "note": ""
+  },
+  {
+   "id": "d_mud",
+   "wall": "I7",
+   "type": "door",
+   "pos": [
+    6.4,
+    8.8
+   ],
+   "lo": 8.35,
+   "hi": 9.25,
+   "width": 0.9,
+   "sill": 0.0,
+   "head": 2.1,
+   "hinge": "hi",
+   "swing": -1,
+   "note": ""
+  },
+  {
+   "id": "o_hall",
+   "wall": "I8",
+   "type": "opening",
+   "pos": [
+    8.8,
+    11.899999999999999
+   ],
+   "lo": 11.35,
+   "hi": 12.45,
+   "width": 1.1,
+   "sill": 0.0,
+   "head": 2.4,
+   "hinge": null,
+   "swing": 0,
+   "note": "cased opening"
+  },
+  {
+   "id": "d_bed3",
+   "wall": "I10",
+   "type": "door",
+   "pos": [
+    10.8,
+    11.8
+   ],
+   "lo": 11.4,
+   "hi": 12.2,
+   "width": 0.8,
+   "sill": 0.0,
+   "head": 2.1,
+   "hinge": "lo",
+   "swing": 1,
+   "note": ""
+  },
+  {
+   "id": "d_bath2",
+   "wall": "I11",
+   "type": "door",
+   "pos": [
+    9.8,
+    11.2
+   ],
+   "lo": 9.4,
+   "hi": 10.2,
+   "width": 0.8,
+   "sill": 0.0,
+   "head": 2.1,
+   "hinge": "lo",
+   "swing": -1,
+   "note": ""
+  },
+  {
+   "id": "d_bed2",
+   "wall": "I12",
+   "type": "door",
+   "pos": [
+    9.850000000000001,
+    12.6
+   ],
+   "lo": 9.4,
+   "hi": 10.3,
+   "width": 0.9,
+   "sill": 0.0,
+   "head": 2.1,
+   "hinge": "lo",
+   "swing": 1,
+   "note": ""
+  }
+ ],
+ "rooms": [
+  {
+   "name": "Great Room",
+   "polygon": [
+    [
+     5.0,
+     0
+    ],
+    [
+     15.0,
+     0
+    ],
+    [
+     15.0,
+     8.0
+    ],
+    [
+     5.0,
+     8.0
+    ]
+   ],
+   "area": 80.0,
+   "floor": "oak",
+   "furnished": true,
+   "label": [
+    11.3,
+    2.6
+   ],
+   "conditioned": true,
+   "size": [
+    10.0,
+    8.0
+   ],
+   "short": "Great Room"
+  },
+  {
+   "name": "Entry",
+   "polygon": [
+    [
+     6.4,
+     8.0
+    ],
+    [
+     8.8,
+     8.0
+    ],
+    [
+     8.8,
+     15.2
+    ],
+    [
+     6.4,
+     15.2
+    ]
+   ],
+   "area": 17.3,
+   "floor": "oak",
+   "furnished": true,
+   "label": [
+    7.6,
+    10.0
+   ],
+   "conditioned": true,
+   "size": [
+    2.4,
+    7.2
+   ],
+   "short": "Entry"
+  },
+  {
+   "name": "Primary Bedroom",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ],
+    [
+     5.0,
+     5.0
+    ],
+    [
+     0,
+     5.0
+    ]
+   ],
+   "area": 25.0,
+   "floor": "oak",
+   "furnished": false,
+   "label": [
+    2.75,
+    0.95
+   ],
+   "conditioned": true,
+   "size": [
+    5.0,
+    5.0
+   ],
+   "short": "Primary Bed"
+  },
+  {
+   "name": "Primary Bath",
+   "polygon": [
+    [
+     0,
+     5.0
+    ],
+    [
+     2.9,
+     5.0
+    ],
+    [
+     2.9,
+     8.0
+    ],
+    [
+     0,
+     8.0
+    ]
+   ],
+   "area": 8.7,
+   "floor": "tile",
+   "furnished": false,
+   "label": [
+    1.8,
+    6.45
+   ],
+   "conditioned": true,
+   "size": [
+    2.9,
+    3.0
+   ],
+   "short": "Primary Bath"
+  },
+  {
+   "name": "Walk-in Closet",
+   "polygon": [
+    [
+     2.9,
+     5.0
+    ],
+    [
+     5.0,
+     5.0
+    ],
+    [
+     5.0,
+     8.0
+    ],
+    [
+     2.9,
+     8.0
+    ]
+   ],
+   "area": 6.3,
+   "floor": "oak",
+   "furnished": false,
+   "label": [
+    3.95,
+    6.5
+   ],
+   "conditioned": true,
+   "size": [
+    2.1,
+    3.0
+   ],
+   "short": "W.I.C."
+  },
+  {
+   "name": "Laundry",
+   "polygon": [
+    [
+     0,
+     8.0
+    ],
+    [
+     3.4,
+     8.0
+    ],
+    [
+     3.4,
+     9.6
+    ],
+    [
+     0,
+     9.6
+    ]
+   ],
+   "area": 5.4,
+   "floor": "tile",
+   "furnished": false,
+   "label": [
+    1.5,
+    9.15
+   ],
+   "conditioned": true,
+   "size": [
+    3.4,
+    1.6
+   ],
+   "short": "Laundry"
+  },
+  {
+   "name": "Mud Hall",
+   "polygon": [
+    [
+     3.4,
+     8.0
+    ],
+    [
+     6.4,
+     8.0
+    ],
+    [
+     6.4,
+     9.6
+    ],
+    [
+     3.4,
+     9.6
+    ]
+   ],
+   "area": 4.8,
+   "floor": "tile",
+   "furnished": false,
+   "label": [
+    4.55,
+    9.02
+   ],
+   "conditioned": true,
+   "size": [
+    3.0,
+    1.6
+   ],
+   "short": "Mud"
+  },
+  {
+   "name": "Bedroom 2",
+   "polygon": [
+    [
+     8.8,
+     12.6
+    ],
+    [
+     15.0,
+     12.6
+    ],
+    [
+     15.0,
+     16.4
+    ],
+    [
+     8.8,
+     16.4
+    ]
+   ],
+   "area": 23.6,
+   "floor": "oak",
+   "furnished": false,
+   "label": [
+    11.0,
+    14.95
+   ],
+   "conditioned": true,
+   "size": [
+    6.2,
+    3.8
+   ],
+   "short": "Bedroom 2"
+  },
+  {
+   "name": "Bedroom 3",
+   "polygon": [
+    [
+     10.8,
+     8.0
+    ],
+    [
+     15.0,
+     8.0
+    ],
+    [
+     15.0,
+     12.6
+    ],
+    [
+     10.8,
+     12.6
+    ]
+   ],
+   "area": 19.3,
+   "floor": "oak",
+   "furnished": false,
+   "label": [
+    12.9,
+    11.9
+   ],
+   "conditioned": true,
+   "size": [
+    4.2,
+    4.6
+   ],
+   "short": "Bedroom 3"
+  },
+  {
+   "name": "Bath 2",
+   "polygon": [
+    [
+     8.8,
+     8.0
+    ],
+    [
+     10.8,
+     8.0
+    ],
+    [
+     10.8,
+     11.2
+    ],
+    [
+     8.8,
+     11.2
+    ]
+   ],
+   "area": 6.4,
+   "floor": "tile",
+   "furnished": false,
+   "label": [
+    9.55,
+    9.92
+   ],
+   "conditioned": true,
+   "size": [
+    2.0,
+    3.2
+   ],
+   "short": "Bath 2"
+  },
+  {
+   "name": "Hall",
+   "polygon": [
+    [
+     8.8,
+     11.2
+    ],
+    [
+     10.8,
+     11.2
+    ],
+    [
+     10.8,
+     12.6
+    ],
+    [
+     8.8,
+     12.6
+    ]
+   ],
+   "area": 2.8,
+   "floor": "oak",
+   "furnished": false,
+   "label": [
+    9.8,
+    11.9
+   ],
+   "conditioned": true,
+   "size": [
+    2.0,
+    1.4
+   ],
+   "short": "Hall"
+  },
+  {
+   "name": "2-Car Garage",
+   "polygon": [
+    [
+     0,
+     9.6
+    ],
+    [
+     6.4,
+     9.6
+    ],
+    [
+     6.4,
+     16.4
+    ],
+    [
+     0,
+     16.4
+    ]
+   ],
+   "area": 43.5,
+   "floor": "concrete",
+   "furnished": false,
+   "label": [
+    3.2,
+    13.0
+   ],
+   "conditioned": false,
+   "size": [
+    6.4,
+    6.8
+   ],
+   "short": "Garage"
+  },
+  {
+   "name": "Porch",
+   "polygon": [
+    [
+     6.4,
+     15.2
+    ],
+    [
+     8.8,
+     15.2
+    ],
+    [
+     8.8,
+     16.4
+    ],
+    [
+     6.4,
+     16.4
+    ]
+   ],
+   "area": 2.9,
+   "floor": "paver",
+   "furnished": false,
+   "label": [
+    7.6,
+    15.8
+   ],
+   "conditioned": false,
+   "size": [
+    2.4,
+    1.2
+   ],
+   "short": "Porch"
+  },
+  {
+   "name": "Covered Patio",
+   "polygon": [
+    [
+     5.0,
+     -3.4
+    ],
+    [
+     15.0,
+     -3.4
+    ],
+    [
+     15.0,
+     0
+    ],
+    [
+     5.0,
+     0
+    ]
+   ],
+   "area": 34.0,
+   "floor": "paver",
+   "furnished": true,
+   "label": [
+    9.9,
+    -1.75
+   ],
+   "conditioned": false,
+   "size": [
+    10.0,
+    3.4
+   ],
+   "short": "Covered Patio"
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "k_tall",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    5.06,
+    6.5,
+    5.71,
+    7.94
+   ],
+   "label": "REF / OVEN"
+  },
+  {
+   "id": "k_counter",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    5.06,
+    4.6,
+    5.71,
+    6.5
+   ]
+  },
+  {
+   "id": "k_hob",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    5.14,
+    5.15,
+    5.6,
+    5.95
+   ],
+   "detail": "hob"
+  },
+  {
+   "id": "island",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    6.85,
+    4.3,
+    7.95,
+    7.1
+   ]
+  },
+  {
+   "id": "island_sink",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    7.0,
+    5.95,
+    7.42,
+    6.65
+   ],
+   "detail": "sink"
+  },
+  {
+   "id": "stool0",
+   "type": "circle",
+   "room": "Great Room",
+   "c": [
+    8.28,
+    4.9
+   ],
+   "r": 0.19
+  },
+  {
+   "id": "stool1",
+   "type": "circle",
+   "room": "Great Room",
+   "c": [
+    8.28,
+    5.7
+   ],
+   "r": 0.19
+  },
+  {
+   "id": "stool2",
+   "type": "circle",
+   "room": "Great Room",
+   "c": [
+    8.28,
+    6.5
+   ],
+   "r": 0.19
+  },
+  {
+   "id": "dining",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    6.1,
+    1.6,
+    8.5,
+    2.6
+   ]
+  },
+  {
+   "id": "chair_s0",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    6.27,
+    1.02,
+    6.73,
+    1.5
+   ],
+   "detail": "chair",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "chair_n0",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    6.27,
+    2.7,
+    6.73,
+    3.18
+   ],
+   "detail": "chair",
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "id": "chair_s1",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    7.069999999999999,
+    1.02,
+    7.53,
+    1.5
+   ],
+   "detail": "chair",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "chair_n1",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    7.069999999999999,
+    2.7,
+    7.53,
+    3.18
+   ],
+   "detail": "chair",
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "id": "chair_s2",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    7.869999999999999,
+    1.02,
+    8.33,
+    1.5
+   ],
+   "detail": "chair",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "chair_n2",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    7.869999999999999,
+    2.7,
+    8.33,
+    3.18
+   ],
+   "detail": "chair",
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "id": "rug",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    9.8,
+    3.9,
+    13.5,
+    6.98
+   ],
+   "detail": "rug"
+  },
+  {
+   "id": "sofa",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    10.3,
+    6.72,
+    12.9,
+    7.7
+   ],
+   "detail": "sofa",
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "id": "coffee",
+   "type": "circle",
+   "room": "Great Room",
+   "c": [
+    11.6,
+    5.6
+   ],
+   "r": 0.5
+  },
+  {
+   "id": "armchair",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    13.25,
+    4.35,
+    14.1,
+    5.2
+   ],
+   "detail": "armchair",
+   "facing": [
+    -1,
+    0.25
+   ]
+  },
+  {
+   "id": "pouf",
+   "type": "circle",
+   "room": "Great Room",
+   "c": [
+    10.35,
+    4.7
+   ],
+   "r": 0.3
+  },
+  {
+   "id": "credenza",
+   "type": "rect",
+   "room": "Great Room",
+   "rect": [
+    14.36,
+    5.0,
+    14.8,
+    7.0
+   ]
+  },
+  {
+   "id": "plant_a",
+   "type": "circle",
+   "room": "Great Room",
+   "c": [
+    14.2,
+    0.85
+   ],
+   "r": 0.27,
+   "detail": "plant"
+  },
+  {
+   "id": "plant_b",
+   "type": "circle",
+   "room": "Great Room",
+   "c": [
+    9.35,
+    7.45
+   ],
+   "r": 0.24,
+   "detail": "plant"
+  },
+  {
+   "id": "lamp",
+   "type": "circle",
+   "room": "Great Room",
+   "c": [
+    13.22,
+    7.45
+   ],
+   "r": 0.16
+  },
+  {
+   "id": "console",
+   "type": "rect",
+   "room": "Entry",
+   "rect": [
+    6.48,
+    10.8,
+    6.84,
+    12.5
+   ]
+  },
+  {
+   "id": "bench",
+   "type": "rect",
+   "room": "Entry",
+   "rect": [
+    8.3,
+    13.2,
+    8.72,
+    14.7
+   ]
+  },
+  {
+   "id": "runner",
+   "type": "rect",
+   "room": "Entry",
+   "rect": [
+    7.1,
+    10.8,
+    8.1,
+    13.8
+   ],
+   "detail": "rug"
+  },
+  {
+   "id": "plant_c",
+   "type": "circle",
+   "room": "Entry",
+   "c": [
+    6.85,
+    14.75
+   ],
+   "r": 0.22,
+   "detail": "plant"
+  },
+  {
+   "id": "p_sofa",
+   "type": "rect",
+   "room": "Covered Patio",
+   "rect": [
+    13.75,
+    -3.0,
+    14.65,
+    -0.8
+   ],
+   "detail": "sofa",
+   "facing": [
+    -1,
+    0
+   ]
+  },
+  {
+   "id": "p_table",
+   "type": "circle",
+   "room": "Covered Patio",
+   "c": [
+    12.85,
+    -1.9
+   ],
+   "r": 0.4
+  },
+  {
+   "id": "p_chair",
+   "type": "rect",
+   "room": "Covered Patio",
+   "rect": [
+    12.45,
+    -3.25,
+    13.25,
+    -2.5
+   ],
+   "detail": "armchair",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "p_lounger0",
+   "type": "rect",
+   "room": "Covered Patio",
+   "rect": [
+    5.5,
+    -2.9,
+    6.2,
+    -0.9
+   ],
+   "detail": "lounger"
+  },
+  {
+   "id": "p_lounger1",
+   "type": "rect",
+   "room": "Covered Patio",
+   "rect": [
+    6.6,
+    -2.9,
+    7.3,
+    -0.9
+   ],
+   "detail": "lounger"
+  },
+  {
+   "id": "planter0",
+   "type": "circle",
+   "room": "Covered Patio",
+   "c": [
+    5.45,
+    -0.5
+   ],
+   "r": 0.25,
+   "detail": "plant"
+  },
+  {
+   "id": "planter1",
+   "type": "circle",
+   "room": "Covered Patio",
+   "c": [
+    14.55,
+    -0.42
+   ],
+   "r": 0.25,
+   "detail": "plant"
+  },
+  {
+   "id": "pb_tub",
+   "type": "rect",
+   "room": "Primary Bath",
+   "rect": [
+    0.2,
+    7.1,
+    2.0,
+    7.94
+   ],
+   "detail": "tub",
+   "h": 0.55
+  },
+  {
+   "id": "pb_vanity",
+   "type": "rect",
+   "room": "Primary Bath",
+   "rect": [
+    0.2,
+    5.06,
+    0.75,
+    6.9
+   ],
+   "detail": "vanity2",
+   "h": 0.85
+  },
+  {
+   "id": "pb_wc",
+   "type": "rect",
+   "room": "Primary Bath",
+   "rect": [
+    2.25,
+    7.25,
+    2.65,
+    7.94
+   ],
+   "detail": "wc",
+   "h": 0.42
+  },
+  {
+   "id": "wic_shelf_a",
+   "type": "rect",
+   "room": "Walk-in Closet",
+   "rect": [
+    2.96,
+    5.5,
+    3.4,
+    7.94
+   ],
+   "detail": "shelf",
+   "h": 2.1
+  },
+  {
+   "id": "wic_shelf_b",
+   "type": "rect",
+   "room": "Walk-in Closet",
+   "rect": [
+    4.5,
+    5.06,
+    4.94,
+    7.94
+   ],
+   "detail": "shelf",
+   "h": 2.1
+  },
+  {
+   "id": "l_wd",
+   "type": "rect",
+   "room": "Laundry",
+   "rect": [
+    0.2,
+    8.06,
+    1.5,
+    8.7
+   ],
+   "detail": "wd",
+   "h": 0.9
+  },
+  {
+   "id": "l_counter",
+   "type": "rect",
+   "room": "Laundry",
+   "rect": [
+    1.5,
+    8.06,
+    2.9,
+    8.66
+   ],
+   "detail": "counter",
+   "h": 0.9
+  },
+  {
+   "id": "m_bench",
+   "type": "rect",
+   "room": "Mud Hall",
+   "rect": [
+    3.6,
+    8.06,
+    4.5,
+    8.44
+   ],
+   "detail": "counter",
+   "h": 0.45
+  },
+  {
+   "id": "b2_tub",
+   "type": "rect",
+   "room": "Bath 2",
+   "rect": [
+    8.88,
+    8.06,
+    10.74,
+    8.84
+   ],
+   "detail": "tub",
+   "h": 0.55
+  },
+  {
+   "id": "b2_vanity",
+   "type": "rect",
+   "room": "Bath 2",
+   "rect": [
+    10.22,
+    9.2,
+    10.74,
+    10.4
+   ],
+   "detail": "vanity",
+   "h": 0.85
+  },
+  {
+   "id": "b2_wc",
+   "type": "rect",
+   "room": "Bath 2",
+   "rect": [
+    8.88,
+    8.98,
+    9.56,
+    9.38
+   ],
+   "detail": "wc_e",
+   "h": 0.42
+  },
+  {
+   "id": "bed1",
+   "type": "rect",
+   "room": "Primary Bedroom",
+   "rect": [
+    0.2,
+    1.55,
+    2.3,
+    3.45
+   ],
+   "detail": "bed",
+   "facing": [
+    1,
+    0
+   ],
+   "h": 0.55
+  },
+  {
+   "id": "bed2",
+   "type": "rect",
+   "room": "Bedroom 2",
+   "rect": [
+    12.75,
+    14.3,
+    14.8,
+    15.9
+   ],
+   "detail": "bed",
+   "facing": [
+    -1,
+    0
+   ],
+   "h": 0.5
+  },
+  {
+   "id": "bed3",
+   "type": "rect",
+   "room": "Bedroom 3",
+   "rect": [
+    12.75,
+    8.3,
+    14.8,
+    9.9
+   ],
+   "detail": "bed",
+   "facing": [
+    -1,
+    0
+   ],
+   "h": 0.5
+  },
+  {
+   "id": "b2_closet",
+   "type": "rect",
+   "room": "Bedroom 2",
+   "rect": [
+    8.88,
+    13.9,
+    9.45,
+    16.2
+   ],
+   "detail": "shelf",
+   "h": 2.1
+  },
+  {
+   "id": "b3_closet",
+   "type": "rect",
+   "room": "Bedroom 3",
+   "rect": [
+    10.86,
+    8.06,
+    11.45,
+    10.6
+   ],
+   "detail": "shelf",
+   "h": 2.1
+  }
+ ],
+ "site": {
+  "patio": [
+   5.0,
+   -3.4,
+   15.0,
+   0.0
+  ],
+  "patio_posts": [
+   [
+    5.15,
+    -3.25
+   ],
+   [
+    14.85,
+    -3.25
+   ]
+  ],
+  "pool": [
+   6.6,
+   -7.8,
+   13.4,
+   -4.6
+  ],
+  "lawn": [
+   0.0,
+   -8.2,
+   15.0,
+   0.0
+  ],
+  "roof": [
+   -0.5,
+   -3.7,
+   15.5,
+   16.9
+  ],
+  "roof_thickness": 0.32,
+  "sun_from": "lower-left of sheet (south-west)",
+  "north_deg_from_up": -35
+ },
+ "sheet": {
+  "width_px": 2400,
+  "height_px": 1700,
+  "px_per_m": 53.0,
+  "origin_px": [
+   802.5,
+   1067.3
+  ],
+  "note": "pixel = (origin_px[0] + x*px_per_m, origin_px[1] - y*px_per_m)",
+  "world_rect": [
+   -15.141509433962263,
+   -11.937735849056603,
+   30.141509433962263,
+   20.137735849056604
+  ]
+ }
+}

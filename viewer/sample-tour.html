@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Plan 2140 — The Linden · walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ivory: #F6F0E6; --orange: #DC6530; --ink: #1C1410; }
+  html, body { margin: 0; height: 100%; background: var(--ivory); overflow: hidden; font-family: "Inter Tight", -apple-system, "Helvetica Neue", Arial, sans-serif; font-weight: 800;
+               -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; color: var(--ink); }
+  canvas#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .hud { position: fixed; pointer-events: none; z-index: 3; }
+  #map { left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); width: 27vw; max-width: 150px; min-width: 96px; border-radius: 14px; overflow: hidden;
+         box-shadow: 0 8px 24px rgba(28, 20, 16, .32); background: var(--ivory); border: 2px solid var(--ink); }
+  #map canvas { display: block; width: 100%; height: auto; }
+  #top { right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  #title { background: var(--ink); color: var(--ivory); padding: 7px 12px 8px; border-radius: 12px; font-size: 15px; letter-spacing: .01em; line-height: 1.05; text-align: right; }
+  #title span { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin-top: 3px; }
+  #chip { background: var(--ivory); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 12px 6px 8px; font-size: 12px; letter-spacing: .06em; display: flex; align-items: center; gap: 8px;
+          box-shadow: 0 5px 0 var(--ink); transform-origin: 100% 50%; }
+  #chip b { background: var(--orange); color: var(--ivory); border-radius: 999px; padding: 3px 9px; font-size: 13px; letter-spacing: .02em; }
+  #dots { display: flex; gap: 3px; } #dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(28, 20, 16, .16); } #dots i.on { background: var(--orange); }
+  #toast { left: 50%; top: 27%; transform: translate(-50%, -50%) scale(0); opacity: 0; background: var(--ivory); border: 2.5px solid var(--ink); border-radius: 18px; padding: 9px 20px 11px; text-align: center;
+           box-shadow: 0 7px 0 var(--ink); white-space: nowrap; }
+  #toast small { display: block; font-size: 10px; letter-spacing: .2em; color: var(--orange); margin-bottom: 1px; }
+  #toast b { font-size: 27px; letter-spacing: .02em; line-height: 1; }
+  #stick { position: fixed; z-index: 3; left: max(20px, env(safe-area-inset-left)); bottom: max(24px, env(safe-area-inset-bottom)); width: 116px; height: 116px; border-radius: 50%; background: rgba(246, 240, 230, .2);
+           border: 2.5px solid rgba(246, 240, 230, .85); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); touch-action: none; box-shadow: 0 6px 18px rgba(28, 20, 16, .25); }
+  #knob { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; background: var(--orange); border: 2.5px solid var(--ink); box-shadow: 0 4px 0 var(--ink); box-sizing: border-box; }
+  #thumb { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(246, 240, 230, .38); border: 2px solid rgba(246, 240, 230, .9); opacity: 0; box-sizing: border-box; }
+  #swap { position: fixed; z-index: 3; right: max(16px, env(safe-area-inset-right)); bottom: max(34px, env(safe-area-inset-bottom)); background: var(--ivory); border: 2.5px solid var(--ink); border-radius: 16px;
+          padding: 8px 12px 9px 9px; font: inherit; font-size: 11px; letter-spacing: .1em; color: var(--ink); display: flex; align-items: center; gap: 9px; box-shadow: 0 6px 0 var(--ink); text-align: left; cursor: pointer; touch-action: manipulation; }
+  #swap .sw { width: 30px; height: 30px; border-radius: 9px; border: 2px solid var(--ink); background: linear-gradient(135deg, #D8BC92 0 50%, #6B4630 50% 100%); flex: none; }
+  #swap small { display: block; font-size: 8.5px; font-weight: 600; letter-spacing: .16em; opacity: .65; } #swap b { font-size: 14px; letter-spacing: .03em; }
+  #swap.walnut .sw { background: linear-gradient(135deg, #6B4630 0 50%, #D8BC92 50% 100%); }
+  .ripple { position: fixed; z-index: 2; width: 86px; height: 86px; margin: -43px 0 0 -43px; border-radius: 50%; border: 4px solid var(--orange); background: rgba(220, 101, 48, .18); pointer-events: none; opacity: 0; box-sizing: border-box; }
+  .ghost { position: fixed; z-index: 2; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(246, 240, 230, .42); border: 2px solid rgba(246, 240, 230, .95); pointer-events: none; opacity: 0; box-sizing: border-box; }
+  #hint { left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom)); text-align: center; color: var(--ivory); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-shadow: 0 1px 6px rgba(0, 0, 0, .55); transition: opacity .6s; }
+  #load { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ivory); transition: opacity .5s; z-index: 5; }
+  #load b { font-size: 26px; } #load i { font-style: normal; font-weight: 600; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; margin-top: 8px; opacity: .6; }
+  #bar { width: 180px; height: 5px; background: rgba(28, 20, 16, .12); margin-top: 16px; border-radius: 3px; overflow: hidden; } #bar div { height: 100%; width: 0; background: var(--orange); transition: width .2s; }
+  .demo #hint { display: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="map" class="hud"><canvas id="mapc"></canvas></div>
+<div id="top" class="hud">
+  <div id="title">The Linden<span>Plan 2140 · 3 bed · 2 bath</span></div>
+  <div id="chip"><b id="count">0/7</b>ROOMS EXPLORED<span id="dots"></span></div>
+</div>
+<div id="toast" class="hud"><small>YOU ARE IN THE</small><b id="toastname">ENTRY</b></div>
+<div id="stick"><div id="thumb"></div><div id="knob"></div></div>
+<button id="swap"><span class="sw"></span><span><small>SWAP FINISH</small><b id="swapname">OAK</b></span></button>
+<div id="ripple" class="ripple"></div><div id="ghost" class="ghost"></div>
+<div id="hint" class="hud">DRAG TO LOOK · STICK OR TAP THE FLOOR TO WALK</div>
+<div id="load"><b>The Linden</b><i id="loadtxt">loading the house</i><div id="bar"><div></div></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+const params = new URLSearchParams(location.search);
+const DEMO = params.has('demo');
+if (DEMO) document.body.classList.add('demo');
+if (params.has('step')) window.__manual = true;                              // capture script advances the clock itself
+const $ = (id) => document.getElementById(id);
+const canvas = $('view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: DEMO });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(70, 1, 0.05, 400);
+camera.rotation.order = 'YXZ';
+{ // sky: soft golden-hour gradient painted on a canvas
+  const c = document.createElement('canvas'); c.width = 16; c.height = 512; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, '#6f9fdc'); gr.addColorStop(0.38, '#a9c8ea'); gr.addColorStop(0.5, '#f6e3c4'); gr.addColorStop(0.56, '#e9d9bd'); gr.addColorStop(1, '#b9b39d');
+  g.fillStyle = gr; g.fillRect(0, 0, 16, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.mapping = THREE.EquirectangularReflectionMapping; scene.background = t;
+}
+scene.add(new THREE.HemisphereLight(0xfff2dc, 0x4a5a30, 2.4));
+const sunL = new THREE.DirectionalLight(0xffd9a8, 2.2); sunL.position.set(-4, 3, 9); scene.add(sunL);
+
+let nav = null, ready = false, simT = 0;
+const state = { x: 7.6, y: 13.9, yaw: Math.PI, pitch: -0.04, target: null, stuck: 0, walked: 0 };
+const P = (x, y, h) => new THREE.Vector3(x, h, -y);                       // plan (x, y) metres -> three.js (y up)
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const smooth = (v) => { v = clamp01(v); return v * v * (3 - 2 * v); };
+const backOut = (v) => { v = clamp01(v); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); };
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = w < h ? 70 : 60; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize); resize();
+
+// ---------------------------------------------------------------- load
+const bar = document.querySelector('#bar div');
+const draco = new DRACOLoader(); draco.setDecoderPath('https://unpkg.com/three@0.170.0/examples/jsm/libs/draco/gltf/');
+const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
+const navP = fetch('nav.json').then(r => r.json());
+const mapImg = new Image(); mapImg.src = 'minimap.png';
+const walnut = { value: 0 };                                                 // 0 = oak, 1 = walnut (floor finish upgrade)
+loader.load('house.glb', async (gltf) => {
+  nav = await navP;
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    const out = mats.map((m) => {
+      const n = (m.name || '') + ' ' + o.name;
+      if (/glass/i.test(n)) return new THREE.MeshBasicMaterial({ color: 0xd4ecea, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide });
+      if (/water/i.test(n)) return new THREE.MeshBasicMaterial({ color: 0x58cdd4, transparent: true, opacity: 0.78, depthWrite: false });
+      if (/leaf/i.test(n)) return new THREE.MeshLambertMaterial({ color: m.color, side: THREE.DoubleSide });
+      if (/ground/i.test(n)) return new THREE.MeshBasicMaterial({ color: 0x8e9468 });
+      if (m.map) {                                                           // baked light: unlit
+        m.map.anisotropy = Math.min(8, maxAniso);
+        const bm = new THREE.MeshBasicMaterial({ map: m.map });
+        if (/floor/i.test(n)) {                                              // oak -> walnut: re-tint only the warm, saturated (oak) texels
+          bm.onBeforeCompile = (sh) => {                                   // oak lives inside the house (plan y > 0); patio pavers, lawn and pool stay as they are
+            sh.uniforms.uWalnut = walnut;
+            sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;').replace('#include <project_vertex>', '#include <project_vertex>\nvWp = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+            sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uWalnut;\nvarying vec3 vWp;')
+              .replace('#include <map_fragment>', `#include <map_fragment>
+                { vec3 c = diffuseColor.rgb; float m = step(vWp.z, -0.03) * step(vWp.y, 0.05) * uWalnut;
+                  float l = dot(c, vec3(0.3, 0.55, 0.15));
+                  diffuseColor.rgb = mix(c, mix(vec3(l), c, 0.8) * vec3(0.47, 0.30, 0.21), m); }`);
+          };
+        }
+        return bm;
+      }
+      return new THREE.MeshBasicMaterial({ color: m.color });
+    });
+    o.material = Array.isArray(o.material) ? out : out[0];
+    if (/GLASS|WATER/.test(o.name)) o.renderOrder = 2;
+    o.frustumCulled = false;
+  });
+  scene.add(gltf.scene);
+  state.x = nav.start.x; state.y = nav.start.y; state.yaw = nav.start.yaw_deg * Math.PI / 180;
+  if (DEMO) Object.assign(state, demoPose(0));
+  initHud();
+  renderer.compile(scene, camera);
+  try { await document.fonts.ready; } catch (e) {}
+  ready = true; window.__ready = true;
+  const L = $('load'); L.style.opacity = 0; setTimeout(() => L.remove(), 600);
+  setTimeout(() => { const h = $('hint'); if (h) h.style.opacity = 0; }, 6000);
+}, (e) => { if (e.total) bar.style.width = (100 * e.loaded / e.total).toFixed(0) + '%'; },
+   (err) => { $('loadtxt').textContent = 'could not load house.glb'; console.error(err); });
+
+// ---------------------------------------------------------------- collision (circle vs wall / furniture boxes, with sliding)
+function blocked(x, y) {
+  const r = nav.radius;
+  for (const b of nav.boxes) if (x > b[0] - r && x < b[2] + r && y > b[1] - r && y < b[3] + r) return true;
+  return false;
+}
+function move(dx, dy) {
+  let moved = false; const x0 = state.x, y0 = state.y;
+  if (!blocked(state.x + dx, state.y)) { state.x += dx; moved = moved || Math.abs(dx) > 1e-5; }
+  if (!blocked(state.x, state.y + dy)) { state.y += dy; moved = moved || Math.abs(dy) > 1e-5; }
+  state.walked += Math.hypot(state.x - x0, state.y - y0);
+  return moved;
+}
+
+// ---------------------------------------------------------------- HUD (all animation runs on the simulation clock so a stepped capture stays in sync)
+const hud = { zone: null, seen: new Set(), toastT: -9, chipT: -9, rippleT: -9, rx: 0, ry: 0, swapT: -9, swapTo: 0, ghost: null };
+function initHud() {
+  mapc.width = nav.minimap.w * 2; mapc.height = nav.minimap.h * 2;
+  $('dots').innerHTML = nav.zones.map(() => '<i></i>').join('');
+  $('count').textContent = `0/${nav.zones.length}`;
+}
+function zoneAt(x, y) { for (const z of nav.zones) if (x >= z.r[0] && x <= z.r[2] && y >= z.r[1] && y <= z.r[3]) return z.name; return null; }
+function ripple(px, py) { hud.rippleT = simT; hud.rx = px; hud.ry = py; }
+function swapFinish() { hud.swapTo = hud.swapTo ? 0 : 1; hud.swapT = simT; $('swap').classList.toggle('walnut', !!hud.swapTo); $('swapname').textContent = hud.swapTo ? 'WALNUT' : 'OAK'; }
+$('swap').addEventListener('click', (e) => { const r = $('swap').getBoundingClientRect(); ripple(r.left + r.width / 2, r.top + r.height / 2); swapFinish(); e.stopPropagation(); });
+function updateHud() {
+  const z = zoneAt(state.x, state.y);
+  if (z && z !== hud.zone) {
+    hud.zone = z; $('toastname').textContent = z; hud.toastT = simT;
+    if (!hud.seen.has(z)) { hud.seen.add(z); hud.chipT = simT; $('count').textContent = `${hud.seen.size}/${nav.zones.length}`; [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i < hud.seen.size)); }
+  }
+  let a = simT - hud.toastT; const T = $('toast');                        // toast: pop in, hold, drop out
+  const sc = a < 0.35 ? backOut(a / 0.35) : (a < 1.9 ? 1 : 1 - smooth((a - 1.9) / 0.3));
+  T.style.opacity = a < 2.2 ? Math.min(1, sc * 1.4).toFixed(3) : 0; T.style.transform = `translate(-50%, -50%) scale(${Math.max(0, sc).toFixed(3)}) rotate(${(a < 0.35 ? (1 - a / 0.35) * -4 : 0).toFixed(2)}deg)`;
+  a = simT - hud.chipT; $('chip').style.transform = `scale(${(1 + 0.22 * Math.sin(Math.PI * clamp01(a / 0.4))).toFixed(3)})`;
+  a = simT - hud.rippleT; const R = $('ripple');
+  if (a >= 0 && a < 0.6) { R.style.left = hud.rx + 'px'; R.style.top = hud.ry + 'px'; R.style.opacity = (1 - a / 0.6).toFixed(3); R.style.transform = `scale(${(0.25 + 1.1 * (1 - Math.pow(1 - a / 0.6, 3))).toFixed(3)})`; } else R.style.opacity = 0;
+  a = simT - hud.swapT; walnut.value = hud.swapTo ? smooth(a / 0.7) : 1 - smooth(a / 0.7); if (hud.swapT < 0) walnut.value = 0;
+  $('swap').style.transform = `translateY(${(a >= 0 && a < 0.18 ? 5 * Math.sin(Math.PI * a / 0.18) : 0).toFixed(1)}px)`;
+  const G = $('ghost');
+  if (hud.ghost) { G.style.left = hud.ghost.x + 'px'; G.style.top = hud.ghost.y + 'px'; G.style.opacity = hud.ghost.a.toFixed(3); } else G.style.opacity = 0;
+}
+
+// ---------------------------------------------------------------- input: drag = look, tap = walk there, stick / WASD = walk
+const keys = {}; const stick = { x: 0, y: 0, id: null };
+window.addEventListener('keydown', (e) => { keys[e.code] = true; }); window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+let drag = null;
+canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 }; });
+canvas.addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy);
+  const k = 0.0042 * (camera.fov / 70);
+  state.yaw += dx * k; state.pitch = Math.max(-1.1, Math.min(1.1, state.pitch + dy * k));
+});
+const ray = new THREE.Raycaster(); const floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (drag.moved < 10 && performance.now() - drag.t < 350 && ready) {                 // a tap: walk to that spot on the floor
+    const r = canvas.getBoundingClientRect();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+    const hit = new THREE.Vector3();
+    if (ray.ray.intersectPlane(floor, hit)) {
+      const tx = hit.x, ty = -hit.z, d = Math.hypot(tx - state.x, ty - state.y);
+      if (d < 18) { state.target = { x: tx, y: ty }; state.stuck = 0; ripple(e.clientX, e.clientY); }
+    }
+  }
+  drag = null;
+}
+canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', () => { drag = null; });
+const stickEl = $('stick'), knob = $('knob'), thumb = $('thumb');
+function setKnob(x, y, ghost) { knob.style.transform = `translate(${x * 33}px, ${y * 33}px)`; thumb.style.transform = `translate(${x * 36}px, ${y * 36 + 6}px)`; thumb.style.opacity = ghost; }
+function stickMove(e) {
+  const r = stickEl.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+  const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; }
+  stick.x = x; stick.y = y; setKnob(x, y, 0);
+}
+stickEl.addEventListener('pointerdown', (e) => { stickEl.setPointerCapture(e.pointerId); stick.id = e.pointerId; state.target = null; stickMove(e); e.stopPropagation(); });
+stickEl.addEventListener('pointermove', (e) => { if (e.pointerId === stick.id) stickMove(e); });
+const stickEnd = (e) => { if (e.pointerId === stick.id) { stick.id = null; stick.x = stick.y = 0; setKnob(0, 0, 0); } };
+stickEl.addEventListener('pointerup', stickEnd); stickEl.addEventListener('pointercancel', stickEnd);
+
+// ---------------------------------------------------------------- minimap with a view cone
+const mapc = $('mapc'), mctx = mapc.getContext('2d');
+function drawMap() {
+  if (!nav || !mapImg.complete) return;
+  const [x0, y0, x1, y1] = nav.minimap.world, W = mapc.width, H = mapc.height;
+  mctx.drawImage(mapImg, 0, 0, W, H);
+  const px = (state.x - x0) / (x1 - x0) * W, py = (1 - (state.y - y0) / (y1 - y0)) * H;
+  const fx = -Math.sin(state.yaw), fy = Math.cos(state.yaw), a = Math.atan2(-fy, fx), half = 0.42, R = W * 0.3;
+  const g = mctx.createRadialGradient(px, py, 0, px, py, R); g.addColorStop(0, 'rgba(220,101,48,.62)'); g.addColorStop(1, 'rgba(220,101,48,0)');
+  mctx.fillStyle = g; mctx.beginPath(); mctx.moveTo(px, py); mctx.arc(px, py, R, a - half, a + half); mctx.closePath(); mctx.fill();
+  mctx.strokeStyle = 'rgba(220,101,48,.9)'; mctx.lineWidth = W * 0.006; mctx.beginPath();
+  mctx.moveTo(px + Math.cos(a - half) * R * 0.8, py + Math.sin(a - half) * R * 0.8); mctx.lineTo(px, py); mctx.lineTo(px + Math.cos(a + half) * R * 0.8, py + Math.sin(a + half) * R * 0.8); mctx.stroke();
+  const pulse = 1 + 0.18 * Math.sin(simT * 5);
+  mctx.fillStyle = 'rgba(220,101,48,.25)'; mctx.beginPath(); mctx.arc(px, py, W * 0.05 * pulse, 0, 6.3); mctx.fill();
+  mctx.fillStyle = '#DC6530'; mctx.strokeStyle = '#1C1410'; mctx.lineWidth = W * 0.011;
+  mctx.beginPath(); mctx.arc(px, py, W * 0.03, 0, 6.3); mctx.fill(); mctx.stroke();
+}
+
+// ---------------------------------------------------------------- demo route (?demo=1, used for the screen capture): eased keys, head bob, fake thumb + taps drawn on the real HUD
+function herm(keys, t, col) {
+  if (t <= keys[0][0]) return keys[0][col]; const n = keys.length; if (t >= keys[n - 1][0]) return keys[n - 1][col];
+  let i = 0; while (keys[i + 1][0] < t) i++;
+  const tan = (j) => (j === 0 || j === n - 1) ? 0 : (keys[j + 1][col] - keys[j - 1][col]) / (keys[j + 1][0] - keys[j - 1][0]);
+  const h = keys[i + 1][0] - keys[i][0], s = (t - keys[i][0]) / h, s2 = s * s, s3 = s2 * s;
+  return (2 * s3 - 3 * s2 + 1) * keys[i][col] + (s3 - 2 * s2 + s) * h * tan(i) + (-2 * s3 + 3 * s2) * keys[i + 1][col] + (s3 - s2) * h * tan(i + 1);
+}
+let routeK = null;
+function demoPose(t) {
+  if (!routeK) {                                                             // [t, x, y, yaw (unwrapped), pitch]
+    let prev = null;
+    routeK = nav.route.map((k) => { let yaw = Math.atan2(-(k[3] - k[1]), k[4] - k[2]); if (prev !== null) { while (yaw - prev > Math.PI) yaw -= 2 * Math.PI; while (yaw - prev < -Math.PI) yaw += 2 * Math.PI; } prev = yaw; return [k[0], k[1], k[2], yaw, k[5]]; });
+  }
+  const x = herm(routeK, t, 1), y = herm(routeK, t, 2);
+  return { x, y, yaw: herm(routeK, t, 3) + 0.012 * Math.sin(state.walked * 4.4), pitch: herm(routeK, t, 4) + 0.008 * Math.sin(state.walked * 8.8 + 1) };
+}
+const fired = new Set();
+function demoHud(t, speed) {
+  const stickPhase = t < 4.55, k = stickPhase ? Math.min(1, speed / 1.5) * smooth(t / 0.4) * (1 - smooth((t - 4.25) / 0.3)) : 0;
+  setKnob(0.16 * Math.sin(t * 1.3) * k, -0.92 * k, stickPhase ? 0.9 * smooth(t / 0.3) * (1 - smooth((t - 4.3) / 0.25)) : 0);
+  hud.ghost = null;
+  for (const [tt, wx, wy] of nav.taps) {                                      // tap-to-walk: ghost thumb lands on the floor spot, ripple fires
+    const v = P(wx, wy, 0).project(camera), px = (v.x * 0.5 + 0.5) * window.innerWidth, py = Math.min(window.innerHeight * 0.86, (-v.y * 0.5 + 0.5) * window.innerHeight);
+    if (t > tt - 0.3 && t < tt + 0.25) hud.ghost = { x: px, y: py + (t < tt ? (tt - t) * 60 : 0), a: 0.95 * smooth((t - tt + 0.3) / 0.15) * (1 - smooth((t - tt - 0.1) / 0.15)) };
+    if (t >= tt && !fired.has(tt)) { fired.add(tt); ripple(px, py); }
+  }
+  const sw = nav.swap_at, r = $('swap').getBoundingClientRect();              // thumb presses "Swap finish"
+  if (t > sw - 0.3 && t < sw + 0.25) hud.ghost = { x: r.left + r.width * 0.5, y: r.top + r.height * 0.5 + (t < sw ? (sw - t) * 50 : 0), a: 0.95 * smooth((t - sw + 0.3) / 0.15) * (1 - smooth((t - sw - 0.1) / 0.15)) };
+  if (t >= sw && !fired.has('swap')) { fired.add('swap'); ripple(r.left + r.width / 2, r.top + r.height / 2); swapFinish(); }
+  if (t > 9.55 && t < 11.15) {                                                // drag-to-look for the turn back to the house
+    const u = (t - 9.55) / 1.6; hud.ghost = { x: window.innerWidth * (0.3 + 0.42 * smooth(u)), y: window.innerHeight * (0.56 + 0.02 * Math.sin(u * 3)), a: 0.9 * smooth(u / 0.12) * (1 - smooth((u - 0.86) / 0.14)) };
+  }
+}
+
+// ---------------------------------------------------------------- loop
+function step(dt) {
+  if (!ready) return;
+  simT += dt;
+  if (DEMO) {
+    const x0 = state.x, y0 = state.y; const p = demoPose(simT);
+    state.walked += Math.hypot(p.x - x0, p.y - y0); Object.assign(state, p);
+    camera.position.copy(P(state.x, state.y, nav.eye + 0.022 * Math.sin(state.walked * 8.8))); camera.rotation.set(state.pitch, state.yaw, 0.004 * Math.sin(state.walked * 4.4)); camera.updateMatrixWorld();
+    demoHud(simT, Math.hypot(p.x - x0, p.y - y0) / Math.max(dt, 1e-4));
+  } else {
+    let f = 0, s = 0;
+    if (keys.KeyW || keys.ArrowUp) f += 1; if (keys.KeyS || keys.ArrowDown) f -= 1; if (keys.KeyD) s += 1; if (keys.KeyA) s -= 1;
+    if (keys.ArrowLeft) state.yaw += 1.6 * dt; if (keys.ArrowRight) state.yaw -= 1.6 * dt;
+    f += -stick.y; s += stick.x;
+    const speed = 1.7;
+    if (Math.abs(f) + Math.abs(s) > 0.05) {
+      state.target = null;
+      const fx = -Math.sin(state.yaw), fy = Math.cos(state.yaw), rx = Math.cos(state.yaw), ry = Math.sin(state.yaw);
+      move((fx * f + rx * s) * speed * dt, (fy * f + ry * s) * speed * dt);
+    } else if (state.target) {
+      const dx = state.target.x - state.x, dy = state.target.y - state.y, d = Math.hypot(dx, dy);
+      if (d < 0.12) state.target = null;
+      else { const st = Math.min(d, speed * dt); if (!move(dx / d * st, dy / d * st)) { state.stuck += dt; if (state.stuck > 0.4) state.target = null; } }
+    }
+    camera.position.copy(P(state.x, state.y, nav.eye + 0.018 * Math.sin(state.walked * 8.8)));
+    camera.rotation.set(state.pitch, state.yaw, 0);
+  }
+  updateHud();
+  renderer.render(scene, camera);
+  drawMap();
+}
+// largest share of the frame width any pendant takes right now (capture QA: must stay small)
+window.__pendantShare = () => {
+  let worst = 0; const f = new THREE.Vector3(); camera.getWorldDirection(f);
+  for (const [x, y, z, r] of nav.pendants) {
+    const c = P(x, y, z), d = c.clone().sub(camera.position), dist = d.length(); if (d.dot(f) / dist < 0.45) continue;      // well outside the view
+    const v = c.clone().project(camera); if (Math.abs(v.x) > 1.15 || Math.abs(v.y) > 1.1) continue;
+    const hfov = 2 * Math.atan(Math.tan(camera.fov * Math.PI / 360) * camera.aspect);
+    worst = Math.max(worst, 2 * Math.atan(r / dist) / hfov);
+  }
+  return worst;
+};
+window.__advance = (dt) => { step(dt); return { x: state.x, y: state.y, zone: hud.zone, seen: hud.seen.size, pend: window.__pendantShare() }; };   // deterministic stepping for the capture script
+window.__state = state;
+let last = performance.now();
+function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!window.__manual) step(dt); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

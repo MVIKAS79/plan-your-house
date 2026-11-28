@@ -1,0 +1,22 @@
+# Python environments & bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment & runtime secrets (keep .env.example tracked)
+.env
+
+# Runtime outputs, logs, PID tracking & caches
+outputs/
+logs/
+.run/
+.pytest_cache/
+*.log
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
